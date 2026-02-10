@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Surprise 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    background: url("bg.png") no-repeat center center;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.content {
+    width: 85%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+}
+
+/* Default Sticker */
+.image-box img {
+    width: 170px;
+    border-radius: 15px;
+    margin-bottom: -10px;
+}
+
+/* Bigger Angry Sticker */
+.big-sticker {
+    width: 260px !important;
+}
+
+/* Valentine frame image */
+.val-image {
+    width: 320px;
+    max-width: 90%;
+    margin-top: -20px;
+    margin-bottom: -10px;
+}
+
+/* Text */
+h2 {
+    font-size: 36px;
+    color: #7a0019;
+    margin: 5px 0;
+}
+
+p {
+    font-size: 20px;
+    color: #444444;
+}
+
+/* Buttons */
+.buttons {
+    margin-top: 10px;
+}
+
+button {
+    background: #7a0019;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 40px;
+    color: white;
+    font-size: 16px;
+    margin: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 6px 20px rgba(122, 0, 25, 0.4);
+}
+
+button:hover {
+    background: #99001f;
+    transform: scale(1.08);
+}
+
+/* 💌 Transparent Glass Card */
+.letter-card {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 25px;
+    padding: 30px 25px;
+    margin-top: 20px;
+    width: 100%;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Letter text */
+.letter {
+    font-size: 18px;
+    line-height: 1.9;
+    color: #3a0010;
+}
+
+/* ❤️ Falling Hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: #8b0000;
+    font-size: 20px;
+    animation: fall linear forwards;
+    z-index: 1;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* 💥 Pop Burst Hearts */
+.pop-heart {
+    position: fixed;
+    color: #8b0000;
+    font-size: 30px;
+    animation: pop 0.8s ease-out forwards;
+    z-index: 3;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    70% {
+        transform: scale(1.5);
+    }
+    100% {
+        transform: scale(2);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="content" id="app"></div>
+
+<script>
+
+let app = document.getElementById("app");
+
+function screen1() {
+    app.innerHTML = `
+        <div class="image-box">
+            <img src="Sticker1.jpeg">
+        </div>
+        <h2>Hey,!</h2>
+        <p>I made something for you<br>Do you want to see?</p>
+        <div class="buttons">
+            <button onclick="screenValentine()">YES</button>
+            <button onclick="angry1()">NO</button>
+        </div>
+    `;
+}
+
+function angry1() {
+    app.innerHTML = `
+        <div class="image-box">
+            <img src="sticker2.jpeg">
+        </div>
+        <h2>HOW DARE YOU!?</h2>
+        <div class="buttons">
+            <button onclick="screen1()">GO BACK!</button>
+        </div>
+    `;
+}
+
+function screenValentine() {
+    app.innerHTML = `
+        <div class="image-box">
+            <img src="sticker4.png">
+        </div>
+
+        <img src="val.png" class="val-image">
+
+        <div class="buttons">
+            <button onclick="openGift()">Of course!</button>
+            <button onclick="angry2()">NOPE</button>
+        </div>
+    `;
+}
+
+function angry2() {
+    app.innerHTML = `
+        <div class="image-box">
+            <img src="sticker5.jpeg" class="big-sticker">
+        </div>
+        <h2>Did you just say NO?</h2>
+        <div class="buttons">
+            <button onclick="screenValentine()">GO BACK!</button>
+        </div>
+    `;
+}
+
+function openGift() {
+
+    createFallingHearts();
+    createPopHearts();
+
+    app.innerHTML = `
+        <div class="image-box">
+            <img src="sticker3.png">
+        </div>
+        <h2>Cheers to our LOVE! 🥂</h2>
+        <p>Wait! There is more &lt;3</p>
+        <div class="buttons">
+            <button onclick="showLetter()">Open Letter 💌</button>
+        </div>
+    `;
+}
+
+function showLetter() {
+    app.innerHTML = `
+        <h2>💗 My Letter to You 💗</h2>
+
+        <div class="letter-card">
+            <div class="letter">
+            My Love,<br><br>
+            You don’t need a special day to cross my mind, 
+            you are already there every single one. Somewhere between my routines and my dreams,
+            you have made a home. Being close to you feels natural, like something my heart knew before I did.
+            <br><br>
+            This little Valentine note is only an excuse to say it out loud. 
+            I notice you in small ways, in your voice, your smile, the comfort of your presence, 
+            and somehow everything turns softer. If affection had a language, mine would keep 
+            spelling your name in the quiet places of my heart.❤️
+            <br><br>
+            I lovee youu!! 💖
+            </div>
+        </div>
+    `;
+}
+
+/* ❤️ Create Falling Hearts */
+function createFallingHearts() {
+    for (let i = 0; i < 35; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (18 + Math.random() * 30) + "px";
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+}
+
+/* 💥 Create Pop Burst */
+function createPopHearts() {
+    for (let i = 0; i < 12; i++) {
+        let pop = document.createElement("div");
+        pop.className = "pop-heart";
+        pop.innerHTML = "❤";
+        pop.style.left = "50%";
+        pop.style.top = "50%";
+        pop.style.transform = `translate(-50%, -50%) rotate(${Math.random()*360}deg)`;
+        document.body.appendChild(pop);
+
+        setTimeout(() => {
+            pop.remove();
+        }, 800);
+    }
+}
+
+screen1();
+
+</script>
+
+</body>
+</html>
